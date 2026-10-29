@@ -13,7 +13,6 @@ use Illuminate\Support\Str;
 
 class AuditService
 {
-    
     private const SENSITIVE = [
         'password',
         'password_confirmation',
@@ -22,7 +21,6 @@ class AuditService
         'token',
     ];
 
-    
     public function log(string $action, Model $entity, ?array $old = null, ?array $new = null, ?User $actor = null): AuditLog
     {
         return $this->write(
@@ -35,13 +33,11 @@ class AuditService
         );
     }
 
-    
     public function logEvent(string $action, string $entityType, ?int $entityId = null, ?array $new = null, ?User $actor = null): AuditLog
     {
         return $this->write($action, $entityType, $entityId, null, $new, $actor);
     }
 
-    
     public function snapshot(Model $model, array $keys): array
     {
         $values = [];
@@ -53,7 +49,6 @@ class AuditService
         return $this->sanitize($values);
     }
 
-    
     public function changes(Model $model): array
     {
         $dirty = $this->sanitize(Arr::except($model->getDirty(), ['updated_at']));
@@ -69,7 +64,6 @@ class AuditService
         return [$old, $new];
     }
 
-    
     private function write(string $action, string $entityType, mixed $entityId, ?array $old, ?array $new, ?User $actor): AuditLog
     {
         $actor ??= Auth::user();
@@ -88,7 +82,6 @@ class AuditService
         ]);
     }
 
-    
     private function sanitize(array $data): array
     {
         return Arr::except($data, self::SENSITIVE);

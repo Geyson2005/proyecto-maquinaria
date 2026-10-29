@@ -2,15 +2,13 @@
 
 namespace Tests\Feature\Services;
 
-use App\Models\EquipmentCategory;
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\Audit\AuditService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Tests\TestCase;
-use App\Enums\UserRole;
-
 
 class AuditServiceTest extends TestCase
 {
@@ -20,7 +18,7 @@ class AuditServiceTest extends TestCase
     {
         return $this->app->make(AuditService::class);
     }
-    
+
     private function persistedUser(): User
     {
         $user = new User;
@@ -86,11 +84,9 @@ class AuditServiceTest extends TestCase
                 throw new RuntimeException('Fallo forzado.');
             });
         } catch (RuntimeException) {
-            
+
         }
 
         $this->assertDatabaseMissing('audit_logs', ['action' => 'test.rolled_back']);
     }
-
-    
 }

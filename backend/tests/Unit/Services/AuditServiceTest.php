@@ -41,7 +41,6 @@ class AuditServiceTest extends TestCase
         $this->assertSame(['name' => 'Ana'], $values);
     }
 
-
     public function test_ca030_cambios_excluye_campos_sensibles(): void
     {
         $user = $this->persistedUser();
@@ -52,5 +51,4 @@ class AuditServiceTest extends TestCase
         $this->assertSame([], $old);
         $this->assertSame([], $new);
     }
-    
 }

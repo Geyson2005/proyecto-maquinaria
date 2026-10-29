@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Http\Requests;
 
-
 use App\Http\Requests\Users\SaveUserRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -10,7 +9,6 @@ use Illuminate\Support\Facades\Validator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
-
 
 #[CoversClass(SaveUserRequest::class)]
 class SaveUserRequestTest extends TestCase
@@ -24,7 +22,6 @@ class SaveUserRequestTest extends TestCase
         'password' => 'Clave12345',
     ];
 
-    
     private function failedFields(array $data): array
     {
         $request = SaveUserRequest::create('/api/v1/users', 'POST', $data);
@@ -37,14 +34,12 @@ class SaveUserRequestTest extends TestCase
         return $fields;
     }
 
-    
     #[DataProvider('payloadsProvider')]
     public function test_ca012_ca017_valida_los_datos_del_usuario(array $data, array $expectedFields): void
     {
         $this->assertSame($expectedFields, $this->failedFields($data));
     }
 
-    
     public static function payloadsProvider(): array
     {
         return [

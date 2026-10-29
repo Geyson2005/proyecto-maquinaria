@@ -1,0 +1,50 @@
+<?php
+
+namespace Tests\Unit\Exceptions;
+
+use App\Exceptions\BusinessRuleException;
+use PHPUnit\Framework\Attributes\CoversClass;
+use Tests\TestCase;
+
+
+// Comprueba la respuesta JSON de la transición de estado inválida, del equipo no
+// disponible y de los compromisos vigentes, incluido el contexto adicional.
+
+#[CoversClass(BusinessRuleException::class)]
+class BusinessRuleExceptionSprint2Test extends TestCase
+{
+    public function test_ca070_una_transicion_invalida_es_un_422_con_el_estado_de_origen_y_de_destino(): void
+    {
+        $respuesta = BusinessRuleException::invalidStateTransition('Dañado', 'Disponible')->render();
+
+        $this->assertSame(422, $respuesta->getStatusCode());
+        $this->assertSame([
+            'message' => 'No se puede cambiar el estado del equipo de «Dañado» a «Disponible».',
+            'code' => 'INVALID_STATE_TRANSITION',
+            'from' => 'Dañado',
+            'to' => 'Disponible',
+        ], $respuesta->getData(true));
+    }
+
+    public function test_ca081_un_equipo_no_disponible_es_un_409_con_la_lista_de_conflictos(): void
+    {
+        $conflictos = [['code' => 'RESERVED', 'label' => 'Reservado', 'from' => '2026-11-10', 'to' => '2026-11-15']];
+
+        $respuesta = BusinessRuleException::equipmentNotAvailable($conflictos)->render();
+
+        $this->assertSame(409, $respuesta->getStatusCode());
+        $this->assertSame('EQUIPMENT_NOT_AVAILABLE', $respuesta->getData(true)['code']);
+        $this->assertSame($conflictos, $respuesta->getData(true)['conflicts']);
+    }
+
+    public function test_ca065_un_equipo_con_compromisos_vigentes_es_un_409_con_la_lista_de_compromisos(): void
+    {
+        $compromisos = [['block_id' => 4, 'type' => 'reservation', 'label' => 'Reservado', 'from' => '2026-11-10', 'to' => null]];
+
+        $respuesta = BusinessRuleException::equipmentHasCommitments($compromisos)->render();
+
+        $this->assertSame(409, $respuesta->getStatusCode());
+        $this->assertSame('EQUIPMENT_HAS_COMMITMENTS', $respuesta->getData(true)['code']);
+        $this->assertSame($compromisos, $respuesta->getData(true)['commitments']);
+    }
+}

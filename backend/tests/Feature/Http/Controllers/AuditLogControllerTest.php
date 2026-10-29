@@ -13,6 +13,7 @@ class AuditLogControllerTest extends TestCase
     use RefreshDatabase;
 
     private User $admin;
+
     private array $registros = [];
 
     protected function setUp(): void
@@ -25,7 +26,7 @@ class AuditLogControllerTest extends TestCase
             'fin' => $this->insertar($this->admin->id, 'user.updated', 'user', '2026-01-20 23:59:59'),
             'otro_usuario' => $this->insertar($otro->id, 'user.updated', 'user', '2026-01-15 12:00:00'),
             'otra_accion' => $this->insertar($this->admin->id, 'user.created', 'user', '2026-01-15 12:00:00'),
-            
+
             'otra_entidad' => $this->insertar($this->admin->id, 'user.updated', 'equipment_category', '2026-01-15 12:00:00'),
             'antes' => $this->insertar($this->admin->id, 'user.updated', 'user', '2026-01-09 23:59:59'),
             'despues' => $this->insertar($this->admin->id, 'user.updated', 'user', '2026-01-21 00:00:00'),

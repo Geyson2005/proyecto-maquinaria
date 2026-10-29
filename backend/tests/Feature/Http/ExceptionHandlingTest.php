@@ -6,7 +6,6 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-
 class ExceptionHandlingTest extends TestCase
 {
     use RefreshDatabase;
@@ -28,7 +27,4 @@ class ExceptionHandlingTest extends TestCase
                 'code' => 'FORBIDDEN',
             ]);
     }
-
-    
-
 }

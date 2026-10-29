@@ -18,7 +18,6 @@ class CustomerService
 
     public function __construct(private readonly AuditService $audit) {}
 
-    
     public function create(array $data, User $actor): Customer
     {
         try {
@@ -43,7 +42,6 @@ class CustomerService
         }
     }
 
-    
     public function update(Customer $customer, array $data, User $actor): Customer
     {
         try {

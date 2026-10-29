@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use Database\Factories\EquipmentCategoryFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EquipmentCategory extends Model
 {
@@ -33,6 +33,11 @@ class EquipmentCategory extends Model
     public function updater(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function equipment(): HasMany
+    {
+        return $this->hasMany(Equipment::class, 'category_id');
     }
 
     public function scopeActive(Builder $query): Builder

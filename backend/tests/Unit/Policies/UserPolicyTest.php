@@ -9,7 +9,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-
 #[CoversClass(UserPolicy::class)]
 class UserPolicyTest extends TestCase
 {
@@ -26,7 +25,6 @@ class UserPolicyTest extends TestCase
         $this->assertSame($allowed, $policy->update($actor, $target));
         $this->assertSame($allowed, $policy->changeStatus($actor, $target));
     }
-
 
     public static function rolesProvider(): array
     {

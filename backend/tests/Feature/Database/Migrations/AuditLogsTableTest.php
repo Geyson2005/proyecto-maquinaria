@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\DB;
 use Tests\Support\AssertsDatabaseConstraints;
 use Tests\TestCase;
 
-
 class AuditLogsTableTest extends TestCase
 {
     use AssertsDatabaseConstraints;

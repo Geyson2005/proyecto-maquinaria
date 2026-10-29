@@ -16,12 +16,16 @@ class AuthControllerLoginTest extends TestCase
     use RefreshDatabase;
 
     private const LOGIN_URL = '/api/v1/auth/login';
-    private const FRONTEND_ORIGIN = 'http://127.0.0.1:5173';
-    private const VALID_PASSWORD = 'ClaveSegura123';
-    private const MAX_FAILED_ATTEMPTS = 5;
-    private const INVALID_CREDENTIALS_STATUS = 422;
-    private const INVALID_CREDENTIALS_MESSAGE = 'Credenciales incorrectas.';
 
+    private const FRONTEND_ORIGIN = 'http://127.0.0.1:5173';
+
+    private const VALID_PASSWORD = 'ClaveSegura123';
+
+    private const MAX_FAILED_ATTEMPTS = 5;
+
+    private const INVALID_CREDENTIALS_STATUS = 422;
+
+    private const INVALID_CREDENTIALS_MESSAGE = 'Credenciales incorrectas.';
 
     protected function setUp(): void
     {
@@ -50,7 +54,6 @@ class AuthControllerLoginTest extends TestCase
         ]);
     }
 
-    
     public function test_ca001_usuario_activo_puede_iniciar_sesion(): void
     {
         $user = $this->createUser();
@@ -76,7 +79,6 @@ class AuthControllerLoginTest extends TestCase
         );
     }
 
-    
     #[DataProvider('invalidCredentialsProvider')]
     public function test_ca002_rechaza_credenciales_incorrectas(
         string $email,
@@ -118,7 +120,6 @@ class AuthControllerLoginTest extends TestCase
         ];
     }
 
-
     #[DataProvider('invalidLoginDataProvider')]
     public function test_ca003_invalid_data_is_rejected_before_authentication(
         array $payload,
@@ -146,7 +147,6 @@ class AuthControllerLoginTest extends TestCase
             Auth::guard('web')->getName(),
         );
     }
-
 
     public static function invalidLoginDataProvider(): array
     {
@@ -179,7 +179,6 @@ class AuthControllerLoginTest extends TestCase
         ];
     }
 
-    
     public function test_ca004_login_is_blocked_after_too_many_failed_attempts(): void
     {
         $this->freezeTime();
@@ -223,7 +222,6 @@ class AuthControllerLoginTest extends TestCase
         );
     }
 
-    
     public function test_ca005_usuario_inactivo_no_puede_iniciar_sesion(): void
     {
         $user = $this->createUser(active: false);

@@ -43,7 +43,6 @@ class SaveUserRequest extends FormRequest
         ]);
     }
 
-    
     public function rules(): array
     {
         $target = $this->target();

@@ -12,7 +12,9 @@ class AuthSessionAcceptanceTest extends AcceptanceTestCase
     use RefreshDatabase;
 
     private const LOGIN_URL = '/api/v1/auth/login';
+
     private const LOGOUT_URL = '/api/v1/auth/logout';
+
     private const ME_URL = '/api/v1/auth/me';
 
     private function iniciarSesion(): User
@@ -48,7 +50,6 @@ class AuthSessionAcceptanceTest extends AcceptanceTestCase
         $this->iniciarSesion();
         $this->postJson(self::LOGOUT_URL)->assertNoContent();
 
-        
         Auth::forgetGuards();
         $this->getJson(self::ME_URL)->assertUnauthorized()->assertJsonMissingPath('data');
         $this->assertGuest('web');

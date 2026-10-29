@@ -6,15 +6,11 @@ use App\Enums\UserRole;
 use App\Exceptions\BusinessRuleException;
 use App\Models\AuditLog;
 use App\Models\User;
-use App\Services\Audit\AuditService;
 use App\Services\Users\UserService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use RuntimeException;
-use Tests\Support\FailingAuditService;
 use Tests\TestCase;
-
 
 class UserServiceTest extends TestCase
 {
@@ -50,7 +46,6 @@ class UserServiceTest extends TestCase
             'user_id' => $this->admin->id,
         ]);
     }
-
 
     public function test_ca006_desactivar_revoca_sesiones_y_tokens_y_registra_auditoria(): void
     {
@@ -145,6 +140,4 @@ class UserServiceTest extends TestCase
         $this->assertTrue($user->fresh()->is_active);
         $this->assertDatabaseHas('audit_logs', ['action' => 'user.activated', 'entity_id' => $user->id]);
     }
-
-    
 }

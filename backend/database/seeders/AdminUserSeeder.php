@@ -21,7 +21,6 @@ class AdminUserSeeder extends Seeder
             );
         }
 
-
         if (User::query()->where('email', $email)->exists()) {
             $this->command?->info("El administrador {$email} ya existe. No se modificó.");
 

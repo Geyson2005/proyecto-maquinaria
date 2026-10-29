@@ -13,7 +13,6 @@ class UserService
 {
     public function __construct(private readonly AuditService $audit) {}
 
-  
     public function create(array $data, User $actor): User
     {
         return DB::transaction(function () use ($data, $actor): User {
@@ -34,7 +33,6 @@ class UserService
         });
     }
 
-    
     public function update(User $user, array $data, User $actor): User
     {
         return DB::transaction(function () use ($user, $data, $actor): User {

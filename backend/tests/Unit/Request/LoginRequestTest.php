@@ -27,13 +27,13 @@ class LoginRequestTest extends TestCase
 
     public static function payloadsProvider(): array
     {
-      return [
-        'datos válidos' => [['email' => 'ana@example.com', 'password' => 'x'], []],
-        'sin datos' => [[], ['email', 'password']],
-        'correo inválido' => [['email' => 'no-es-correo', 'password' => 'x'], ['email']],
-        'contraseña vacía' => [['email' => 'ana@example.com', 'password' => ''], ['password']],
-        'correo demasiado largo' => [['email' => str_repeat('a', 250).'@example.test', 'password' => 'x'], ['email']],
-      ];
-      
+        return [
+            'datos válidos' => [['email' => 'ana@example.com', 'password' => 'x'], []],
+            'sin datos' => [[], ['email', 'password']],
+            'correo inválido' => [['email' => 'no-es-correo', 'password' => 'x'], ['email']],
+            'contraseña vacía' => [['email' => 'ana@example.com', 'password' => ''], ['password']],
+            'correo demasiado largo' => [['email' => str_repeat('a', 250).'@example.test', 'password' => 'x'], ['email']],
+        ];
+
     }
 }

@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 abstract class ListRequest extends FormRequest
 {
-    
     public function rules(): array
     {
         return [

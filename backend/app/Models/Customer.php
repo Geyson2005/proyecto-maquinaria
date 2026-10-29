@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\DocumentType;
-use Database\Factories\CustomerFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,10 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Customer extends Model
 {
-
     use HasFactory;
 
-    
     protected $fillable = [
         'document_type',
         'document_number',

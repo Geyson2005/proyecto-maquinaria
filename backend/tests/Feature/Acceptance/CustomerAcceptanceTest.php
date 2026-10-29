@@ -14,6 +14,7 @@ class CustomerAcceptanceTest extends AcceptanceTestCase
     use RefreshDatabase;
 
     private const UPDATE_METHOD = 'PUT';
+
     private const CUSTOMERS_URL = '/api/v1/customers';
 
     public function test_ca042_edicion_con_documento_duplicado_conserva_el_cliente(): void
@@ -59,7 +60,6 @@ class CustomerAcceptanceTest extends AcceptanceTestCase
         $this->assertSame('Cliente Actualizado', $customer->fresh()->name);
         $this->assertDatabaseHas('audit_logs', ['action' => 'customer.updated', 'entity_id' => $customer->id]);
     }
-
 
     public function test_ca045_reactiva_al_cliente_y_audita_el_cambio(): void
     {

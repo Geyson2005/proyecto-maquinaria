@@ -55,7 +55,6 @@ class SaveCustomerRequest extends FormRequest
         $this->merge($clean);
     }
 
-    
     public function rules(): array
     {
         $type = $this->input('document_type');

@@ -9,7 +9,6 @@ use Tests\TestCase;
 #[CoversClass(BusinessRuleException::class)]
 class BusinessRuleExceptionTest extends TestCase
 {
-
     public function test_ca004_exceso_de_intentos_devuelve_429_y_cabecera_de_reintento(): void
     {
         $response = BusinessRuleException::tooManyAttempts(30)->render();
@@ -44,6 +43,4 @@ class BusinessRuleExceptionTest extends TestCase
         $this->assertSame(409, $response->getStatusCode());
         $this->assertSame('CATEGORY_IN_USE', $response->getData(true)['code']);
     }
-
-    
 }

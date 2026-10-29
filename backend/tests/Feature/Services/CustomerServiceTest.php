@@ -4,16 +4,11 @@ namespace Tests\Feature\Services;
 
 use App\Enums\DocumentType;
 use App\Models\AuditLog;
-use App\Models\Customer;
 use App\Models\User;
-use App\Services\Audit\AuditService;
 use App\Services\Customers\CustomerService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
-use RuntimeException;
-use Tests\Support\FailingAuditService;
 use Tests\TestCase;
-
 
 class CustomerServiceTest extends TestCase
 {
@@ -31,7 +26,6 @@ class CustomerServiceTest extends TestCase
         $this->service = $this->app->make(CustomerService::class);
     }
 
-    
     private function data(array $override = []): array
     {
         return array_merge([
@@ -54,7 +48,6 @@ class CustomerServiceTest extends TestCase
         $this->assertSame($customer->id, $log->entity_id);
         $this->assertSame('12345678', $log->new_values['document_number']);
     }
-
 
     public function test_ca038_rechaza_documento_duplicado_mediante_la_base_de_datos(): void
     {
@@ -97,5 +90,4 @@ class CustomerServiceTest extends TestCase
         $this->assertEquals(['is_active' => true], $log->old_values);
         $this->assertEquals(['is_active' => false], $log->new_values);
     }
-
 }

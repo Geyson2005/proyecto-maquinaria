@@ -5,17 +5,17 @@ namespace App\Exceptions;
 use Illuminate\Http\JsonResponse;
 use RuntimeException;
 
-/**
- * Violación de una regla de negocio. Se responde como JSON { message, code }.
- */
+// Violación de una regla de negocio. Se responde como JSON { message, code, ...contexto }.
+
 class BusinessRuleException extends RuntimeException
 {
-    
+
     public function __construct(
         string $message,
         private readonly int $status = 422,
         private readonly string $errorCode = 'BUSINESS_RULE_VIOLATION',
         private readonly array $headers = [],
+        private readonly array $context = [],
     ) {
         parent::__construct($message);
     }
@@ -53,17 +53,52 @@ class BusinessRuleException extends RuntimeException
         );
     }
 
-    public function render(): JsonResponse
+    public static function invalidStateTransition(string $from, string $to): self
     {
-        return response()->json([
-            'message' => $this->getMessage(),
-            'code' => $this->errorCode,
-        ], $this->status, $this->headers);
+        return new self(
+            "No se puede cambiar el estado del equipo de «{$from}» a «{$to}».",
+            422,
+            'INVALID_STATE_TRANSITION',
+            [],
+            ['from' => $from, 'to' => $to],
+        );
     }
 
-    /**
-     * Es una respuesta esperada, no un fallo: se evita registrarla como error.
-     */
+    
+    public static function equipmentNotAvailable(array $conflicts): self
+    {
+        return new self(
+            'El equipo no está disponible en el periodo indicado.',
+            409,
+            'EQUIPMENT_NOT_AVAILABLE',
+            [],
+            ['conflicts' => $conflicts],
+        );
+    }
+
+    
+    public static function equipmentHasCommitments(array $commitments): self
+    {
+        return new self(
+            'El equipo tiene reservas o alquileres vigentes y no puede desactivarse.',
+            409,
+            'EQUIPMENT_HAS_COMMITMENTS',
+            [],
+            ['commitments' => $commitments],
+        );
+    }
+
+    public function render(): JsonResponse
+    {
+        return response()->json(
+            array_merge(['message' => $this->getMessage(), 'code' => $this->errorCode], $this->context),
+            $this->status,
+            $this->headers,
+        );
+    }
+
+    // Es una respuesta esperada, no un fallo: se evita registrarla como error.
+    
     public function report(): bool
     {
         return true;

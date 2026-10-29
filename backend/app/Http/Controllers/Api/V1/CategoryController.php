@@ -24,6 +24,7 @@ class CategoryController extends Controller
         $search = $request->searchTerm();
 
         $categories = EquipmentCategory::query()
+            ->withCount('equipment')
             ->when($search !== null, fn ($query) => $query->where('name', 'ilike', $search))
             ->when($request->filled('is_active'), fn ($query) => $query->where('is_active', $request->boolean('is_active')))
             ->orderByRaw('lower(name) asc')

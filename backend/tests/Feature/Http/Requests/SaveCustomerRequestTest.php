@@ -10,8 +10,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-
-
 #[CoversClass(SaveCustomerRequest::class)]
 class SaveCustomerRequestTest extends TestCase
 {
@@ -23,7 +21,6 @@ class SaveCustomerRequestTest extends TestCase
         'name' => 'Cliente Prueba',
         'phone' => '999111222',
     ];
-
 
     private function failedFields(array $data): array
     {
@@ -37,13 +34,12 @@ class SaveCustomerRequestTest extends TestCase
         return $fields;
     }
 
-
     #[DataProvider('payloadsProvider')]
     public function test_ca039_valida_los_datos_del_cliente(array $data, array $expectedFields): void
     {
         $this->assertSame($expectedFields, $this->failedFields($data));
     }
-    
+
     public static function payloadsProvider(): array
     {
         $with = fn (array $override) => array_merge(self::VALID, $override);
@@ -74,6 +70,4 @@ class SaveCustomerRequestTest extends TestCase
 
         $this->assertSame(['document_number'], $this->failedFields(self::VALID));
     }
-
-    
 }

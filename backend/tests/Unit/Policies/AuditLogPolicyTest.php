@@ -9,7 +9,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
-
 #[CoversClass(AuditLogPolicy::class)]
 class AuditLogPolicyTest extends TestCase
 {
@@ -30,5 +29,4 @@ class AuditLogPolicyTest extends TestCase
             'asistente' => [UserRole::Assistant, false],
         ];
     }
-
 }

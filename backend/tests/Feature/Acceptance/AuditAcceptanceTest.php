@@ -39,7 +39,6 @@ class AuditAcceptanceTest extends AcceptanceTestCase
         $original = $log->fresh()->getRawOriginal();
         $count = AuditLog::query()->count();
 
-        
         $this->actingAs($admin, 'web')->getJson(self::AUDIT_URL)->assertOk();
         $response = $this->json($method, self::AUDIT_URL.'/'.$log->id, ['action' => 'test.alterada']);
 

@@ -13,6 +13,7 @@ class UserAcceptanceTest extends AcceptanceTestCase
 
     // Contrato HTTP propuesto. Confirmar PUT/PATCH en routes/api.php.
     private const UPDATE_METHOD = 'PUT';
+
     private const USERS_URL = '/api/v1/users';
 
     #[DataProvider('camposObligatorios')]

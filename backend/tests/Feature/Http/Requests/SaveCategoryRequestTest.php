@@ -7,16 +7,13 @@ use App\Models\EquipmentCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Validator;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
-
 
 #[CoversClass(SaveCategoryRequest::class)]
 class SaveCategoryRequestTest extends TestCase
 {
     use RefreshDatabase;
 
-    
     private function failedFields(array $data): array
     {
         $request = SaveCategoryRequest::create('/api/v1/categories', 'POST', $data);
@@ -28,7 +25,6 @@ class SaveCategoryRequestTest extends TestCase
 
         return $fields;
     }
-
 
     public function test_ca050_valida_nombre_unico_sin_distinguir_mayusculas(): void
     {

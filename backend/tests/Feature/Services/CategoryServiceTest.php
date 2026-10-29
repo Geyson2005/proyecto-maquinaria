@@ -4,19 +4,14 @@ namespace Tests\Feature\Services;
 
 use App\Exceptions\BusinessRuleException;
 use App\Models\AuditLog;
-use App\Models\EquipmentCategory;
 use App\Models\User;
-use App\Services\Audit\AuditService;
 use App\Services\Categories\CategoryService;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
-use RuntimeException;
-use Tests\Support\FailingAuditService;
 use Tests\TestCase;
-
 
 class CategoryServiceTest extends TestCase
 {
@@ -85,13 +80,11 @@ class CategoryServiceTest extends TestCase
         $this->assertTrue($category->fresh()->is_active);
         $this->assertDatabaseHas('audit_logs', ['action' => 'category.activated', 'entity_id' => $category->id]);
     }
-    
 
     public function test_ca055_rechaza_eliminar_una_categoria_en_uso(): void
     {
         $category = $this->service->create(['name' => 'En uso'], $this->admin);
 
-        
         Schema::create('tmp_category_usage', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('category_id')->constrained('equipment_categories')->restrictOnDelete();
@@ -121,7 +114,4 @@ class CategoryServiceTest extends TestCase
         $log = AuditLog::query()->where('action', 'category.deleted')->firstOrFail();
         $this->assertSame('Temporal', $log->old_values['name']);
     }
-
-
-
 }

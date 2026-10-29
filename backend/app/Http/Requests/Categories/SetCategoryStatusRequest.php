@@ -15,7 +15,6 @@ class SetCategoryStatusRequest extends FormRequest
             && ($this->user()?->can('changeStatus', $category) ?? false);
     }
 
-    
     public function rules(): array
     {
         return [

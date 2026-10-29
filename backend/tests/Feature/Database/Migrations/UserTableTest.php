@@ -3,17 +3,13 @@
 namespace Tests\Feature\Database\Migrations;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Schema;
 use Tests\Support\AssertsDatabaseConstraints;
 use Tests\TestCase;
-
 
 class UserTableTest extends TestCase
 {
     use AssertsDatabaseConstraints;
     use RefreshDatabase;
-
-    
 
     public function test_ca016_correo_es_unico(): void
     {
@@ -30,5 +26,4 @@ class UserTableTest extends TestCase
 
         $this->assertDatabaseCount('users', 1);
     }
-
 }

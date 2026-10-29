@@ -45,7 +45,6 @@ class SaveCategoryRequest extends FormRequest
         $this->merge($clean);
     }
 
-    
     public function rules(): array
     {
         $target = $this->target();

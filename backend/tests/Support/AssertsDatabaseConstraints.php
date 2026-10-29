@@ -5,7 +5,6 @@ namespace Tests\Support;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
-
 trait AssertsDatabaseConstraints
 {
     protected function insertUserRow(string $email = 'admin@example.test', string $role = 'admin'): int
@@ -20,7 +19,6 @@ trait AssertsDatabaseConstraints
             'updated_at' => now(),
         ]);
     }
-
 
     protected function customerRow(int $userId, array $override = []): array
     {
@@ -47,7 +45,6 @@ trait AssertsDatabaseConstraints
         ];
     }
 
-
     protected function assertRejectedByDatabase(callable $operation): void
     {
         try {
@@ -61,7 +58,6 @@ trait AssertsDatabaseConstraints
         $this->fail('La base de datos debía rechazar la operación.');
     }
 
-    
     protected function assertIndexesExist(array $expected): void
     {
         $existing = DB::table('pg_indexes')
