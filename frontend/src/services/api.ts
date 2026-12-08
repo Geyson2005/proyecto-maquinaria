@@ -13,10 +13,8 @@ export const api = axios.create({
   },
 });
 
-/**
- * Solicita la cookie CSRF de Sanctum. Se usará antes del login (Sprint 1).
- */
-export async function ensureCsrfCookie(): Promise<void> {
+
+export async function asegurarCsrfCookie(): Promise<void> {
   await axios.get(`${env.backendUrl}/sanctum/csrf-cookie`, {
     withCredentials: true,
   });

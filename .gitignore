@@ -35,3 +35,20 @@ backend/database/*.sqlite
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+# Documentos e informes locales
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.pdf
+*.odt
+*.ods
+*.odp
+*.rtf
+*.md
+~$*
+/backend/Laboratorio11_*.csv
+/backend/laboratorio11_metricas.json
+/Evidencia k6*.zip

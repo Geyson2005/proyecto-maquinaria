@@ -1,25 +1,25 @@
-export interface PaginationMeta {
+export interface PaginacionMeta {
   current_page: number;
   last_page: number;
   per_page: number;
   total: number;
 }
 
-export interface Paginated<T> {
+export interface Paginado<T> {
   data: T[];
-  meta: PaginationMeta;
+  meta: PaginacionMeta;
 }
 
-export interface ApiErrorBody {
+export interface CuerpoErrorApi {
   message?: string;
-  code?: string;
+  codigo?: string;
   errors?: Record<string, string[]>;
 }
 
-export interface ListParams {
+export interface ListaParametros {
   page?: number;
   per_page?: number;
-  search?: string;
+  busqueda?: string;
 }
 
-export type ActiveFilter = "" | "1" | "0";
+export type ActivoFiltro = "" | "1" | "0";

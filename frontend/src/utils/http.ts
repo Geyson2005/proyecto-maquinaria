@@ -1,17 +1,15 @@
-/**
- * Quita los parámetros vacíos para no enviarlos en la URL.
- */
-export function cleanParams<T extends object>(
-  params: T,
-): Record<string, string | number> {
-  const result: Record<string, string | number> = {};
 
-  for (const [key, value] of Object.entries(params)) {
-    if (value === undefined || value === null || value === "") {
+export function limpiarParametros<T extends object>(
+  parametros: T,
+): Record<string, string | number> {
+  const resultado: Record<string, string | number> = {};
+
+  for (const [clave, valor] of Object.entries(parametros)) {
+    if (valor === undefined || valor === null || valor === "") {
       continue;
     }
-    result[key] = value as string | number;
+    resultado[clave] = valor as string | number;
   }
 
-  return result;
+  return resultado;
 }

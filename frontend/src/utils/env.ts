@@ -1,18 +1,18 @@
-type EnvName = "VITE_API_URL" | "VITE_BACKEND_URL";
+type NombreVariableEntorno = "VITE_API_URL" | "VITE_BACKEND_URL";
 
-function requireEnv(name: EnvName): string {
-  const value = import.meta.env[name];
+function requerirVariableEntorno(nombre: NombreVariableEntorno): string {
+  const valor = import.meta.env[nombre];
 
-  if (!value) {
+  if (!valor) {
     throw new Error(
-      `Falta la variable de entorno ${name}. Revisa frontend/.env`,
+      `Falta la variable de entorno ${nombre}. Revisa frontend/.env`,
     );
   }
 
-  return value.replace(/\/+$/, "");
+  return valor.replace(/\/+$/, "");
 }
 
 export const env = {
-  apiUrl: requireEnv("VITE_API_URL"),
-  backendUrl: requireEnv("VITE_BACKEND_URL"),
+  apiUrl: requerirVariableEntorno("VITE_API_URL"),
+  backendUrl: requerirVariableEntorno("VITE_BACKEND_URL"),
 } as const;

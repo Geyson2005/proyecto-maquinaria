@@ -9,18 +9,16 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     *
-     * AdminUserSeeder crea el primer administrador desde las variables SEED_*.
-     * DemoDataSeeder solo actúa en los entornos local y testing.
-     */
     public function run(): void
     {
         $this->call([
-            AdminUserSeeder::class,
-            DemoDataSeeder::class,
-            DemoEquipmentSeeder::class,
+            AdministradorUsuarioSeeder::class,
+            DemostracionDatosSeeder::class,
+            DemostracionEquipoSeeder::class,
+            DemostracionSolicitudesSeeder::class,
+            DemostracionAlquileresSeeder::class,
+            DemostracionMantenimientosPagosSeeder::class,
+            DemostracionAsistenteSeeder::class,
         ]);
     }
 }
